@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LinkUp Data Bundles — Instant Data Top-Up Ghana</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4ff;
+  --white: #ffffff;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #eff6ff;
+  --accent: #f97316;
+  --success: #16a34a;
+  --success-bg: #f0fdf4;
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --mtn: #ffcc00;
+  --mtn-dark: #d4a800;
+  --mtn-bg: #fffde7;
+  --voda: #e60000;
+  --voda-bg: #fff0f0;
+  --airtel: #0055a5;
+  --airtel-bg: #eff6ff;
+  --text: #0f172a;
+  --text2: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',sans-serif; min-height:100vh; }
+
+/* TOPBAR */
+.topbar {
+  background:var(--primary);
+  padding:14px 16px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:100;
+  box-shadow:0 2px 8px rgba(37,99,235,0.3);
+}
+.logo { font-size:1.2rem; font-weight:800; color:#fff; letter-spacing:-0.3px; }
+.logo span { color:var(--mtn); }
+.topbar-right { display:flex; gap:8px; align-items:center; }
+.balance-pill { background:rgba(255,255,255,0.15); color:#fff; padding:5px 12px; border-radius:20px; font-size:0.78rem; font-weight:600; }
+.dash-btn { background:rgba(255,255,255,0.2); color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:0.78rem; font-weight:600; cursor:pointer; font-family:inherit; }
+
+/* TABS */
+.page-tabs { background:var(--white); border-bottom:1px solid var(--border); display:flex; overflow-x:auto; padding:0 16px; }
+.page-tab { padding:12px 16px; border:none; background:transparent; font-family:inherit; font-size:0.85rem; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; transition:all 0.2s; }
+.page-tab.active { color:var(--primary); border-bottom-color:var(--primary); }
+
+/* PAGES */
+.page { display:none; }
+.page.active { display:block; }
+
+/* STORE */
+.store-wrap { padding:16px; max-width:480px; margin:0 auto; }
+.hero-card { background:linear-gradient(135deg, var(--primary) 0%, #1e40af 100%); border-radius:16px; padding:20px; margin-bottom:16px; color:#fff; position:relative; overflow:hidden; }
+.hero-card::after { content:''; position:absolute; right:-20px; top:-20px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,0.08); }
+.hero-card h2 { font-size:1.1rem; font-weight:800; margin-bottom:4px; }
+.hero-card p { font-size:0.8rem; opacity:0.85; }
+.hero-badge { display:inline-block; background:var(--mtn); color:#000; font-size:0.7rem; font-weight:700; padding:3px 10px; border-radius:20px; margin-top:10px; }
+
+/* NETWORK SELECTOR */
+.net-selector { display:flex; gap:8px; margin-bottom:16px; }
+.net-btn { flex:1; padding:10px 6px; border-radius:12px; border:2px solid var(--border); background:var(--white); cursor:pointer; font-family:inherit; font-size:0.78rem; font-weight:700; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:4px; transition:all 0.2s; }
+.net-btn .net-icon { font-size:1.2rem; }
+.net-btn.active-mtn { border-color:var(--mtn-dark); background:var(--mtn-bg); color:var(--mtn-dark); }
+.net-btn.active-voda { border-color:var(--voda); background:var(--voda-bg); color:var(--voda); }
+.net-btn.active-airtel { border-color:var(--airtel); background:var(--airtel-bg); color:var(--airtel); }
+
+/* SECTION HEAD */
+.sec-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.sec-title { font-size:0.92rem; font-weight:700; color:var(--text); }
+.sec-sub { font-size:0.75rem; color:var(--muted); }
+
+/* BUNDLE GRID */
+.bundle-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.bundle-card { background:var(--white); border:1.5px solid var(--border); border-radius:14px; padding:14px; cursor:pointer; transition:all 0.18s; position:relative; overflow:hidden; box-shadow:var(--shadow); }
+.bundle-card:active { transform:scale(0.97); }
+.bundle-card.hot::after { content:'🔥 Hot'; position:absolute; top:0; right:0; background:var(--accent); color:#fff; font-size:0.62rem; font-weight:700; padding:3px 9px; border-radius:0 14px 0 10px; }
+.bundle-size { font-size:1.6rem; font-weight:800; color:var(--text); line-height:1; }
+.bundle-validity { font-size:0.72rem; color:var(--muted); margin:5px 0 10px; }
+.bundle-price { font-size:1rem; font-weight:800; color:var(--primary); }
+.bundle-price small { font-size:0.7rem; color:var(--muted); font-weight:400; }
+.buy-now-btn { width:100%; margin-top:10px; padding:8px; background:var(--primary); color:#fff; border:none; border-radius:8px; font-family:inherit; font-size:0.8rem; font-weight:700; cursor:pointer; transition:background 0.2s; }
+.net-mtn .bundle-price { color:var(--mtn-dark); }
+.net-mtn .buy-now-btn { background:var(--mtn-dark); }
+.net-voda .bundle-price { color:var(--voda); }
+.net-voda .buy-now-btn { background:var(--voda); }
+.net-airtel .bundle-price { color:var(--airtel); }
+.net-airtel .buy-now-btn { background:var(--airtel); }
+
+/* HOW IT WORKS */
+.how-card { background:var(--white); border-radius:14px; padding:16px; margin-top:16px; box-shadow:var(--shadow); }
+.how-title { font-size:0.88rem; font-weight:700; margin-bottom:12px; }
+.how-steps { display:flex; flex-direction:column; gap:10px; }
+.how-step { display:flex; gap:12px; align-items:flex-start; }
+.step-num { width:28px; height:28px; border-radius:50%; background:var(--primary-light); color:var(--primary); font-size:0.78rem; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.step-text { font-size:0.8rem; color:var(--text2); line-height:1.4; }
+.step-text strong { color:var(--text); display:block; font-size:0.82rem; }
+
+/* MODAL */
+.overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:200; align-items:flex-end; justify-content:center; backdrop-filter:blur(3px); }
+.overlay.open { display:flex; }
+.modal { background:var(--white); border-radius:20px 20px 0 0; padding:0; width:100%; max-width:500px; animation:slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1); max-height:92vh; overflow-y:auto; }
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.modal-handle { width:36px; height:4px; background:var(--border); border-radius:4px; margin:12px auto 0; }
+.modal-head { padding:16px 20px 0; }
+.modal-head h3 { font-size:1rem; font-weight:800; }
+.modal-head p { font-size:0.78rem; color:var(--muted); margin-top:2px; }
+.modal-body { padding:16px 20px 24px; }
+
+.bundle-preview { display:flex; align-items:center; gap:12px; background:var(--primary-light); border-radius:12px; padding:12px; margin-bottom:16px; }
+.preview-icon { width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+.preview-icon.mtn { background:var(--mtn-bg); }
+.preview-icon.voda { background:var(--voda-bg); }
+.preview-icon.airtel { background:var(--airtel-bg); }
+.preview-info { flex:1; }
+.preview-bundle { font-size:1rem; font-weight:800; }
+.preview-meta { font-size:0.75rem; color:var(--muted); }
+.preview-price { font-size:1.1rem; font-weight:800; color:var(--primary); }
+
+.form-group { margin-bottom:14px; }
+.form-label { font-size:0.78rem; font-weight:600; color:var(--text2); margin-bottom:6px; display:block; }
+.form-input { width:100%; padding:11px 14px; background:var(--bg); border:1.5px solid var(--border); border-radius:10px; color:var(--text); font-family:inherit; font-size:0.88rem; outline:none; transition:border-color 0.2s; }
+.form-input:focus { border-color:var(--primary); background:#fff; }
+.input-hint { font-size:0.72rem; color:var(--muted); margin-top:4px; }
+
+.pay-btn { width:100%; padding:14px; border:none; border-radius:12px; background:var(--primary); color:#fff; font-family:inherit; font-size:0.95rem; font-weight:800; cursor:pointer; transition:all 0.2s; margin-top:4px; }
+.pay-btn:hover { background:var(--primary-dark); }
+.pay-btn:disabled { background:var(--muted); cursor:not-allowed; opacity:0.7; }
+.cancel-link { display:block; text-align:center; margin-top:12px; font-size:0.82rem; color:var(--muted); cursor:pointer; padding:8px; }
+
+/* PROCESSING */
+.processing-state { display:none; text-align:center; padding:24px 0; }
+.processing-state.show { display:block; }
+.spinner { width:48px; height:48px; border:4px solid var(--border); border-top-color:var(--primary); border-radius:50%; animation:spin 0.8s linear infinite; margin:0 auto 16px; }
+@keyframes spin { to{transform:rotate(360deg)} }
+.processing-state h4 { font-size:0.95rem; font-weight:700; margin-bottom:6px; }
+.processing-state p { font-size:0.8rem; color:var(--muted); }
+
+/* SUCCESS */
+.success-state { display:none; text-align:center; padding:20px 0; }
+.success-state.show { display:block; }
+.success-icon { font-size:3rem; margin-bottom:12px; }
+.success-state h4 { font-size:1rem; font-weight:800; color:var(--success); margin-bottom:6px; }
+.success-state p { font-size:0.82rem; color:var(--muted); line-height:1.5; }
+.order-ref { background:var(--success-bg); border:1px solid #86efac; border-radius:10px; padding:10px 14px; margin:12px 0; font-size:0.82rem; color:var(--success); font-weight:600; }
+.done-btn { width:100%; padding:12px; border:none; border-radius:10px; background:var(--success); color:#fff; font-family:inherit; font-size:0.9rem; font-weight:700; cursor:pointer; margin-top:8px; }
+
+/* DASHBOARD */
+.dash-wrap { padding:16px; max-width:480px; margin:0 auto; }
+.dash-hero { background:linear-gradient(135deg, #1e40af 0%, var(--primary) 100%); border-radius:16px; padding:18px; color:#fff; margin-bottom:16px; }
+.dash-hero-label { font-size:0.75rem; opacity:0.8; margin-bottom:4px; }
+.dash-balance { font-size:2rem; font-weight:800; }
+.dash-balance small { font-size:0.85rem; font-weight:500; opacity:0.8; }
+.dash-sub { font-size:0.75rem; opacity:0.75; margin-top:4px; }
+
+.stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:16px; }
+.stat-box { background:var(--white); border-radius:12px; padding:12px; text-align:center; box-shadow:var(--shadow); }
+.stat-val { font-size:1.3rem; font-weight:800; }
+.stat-val.blue { color:var(--primary); }
+.stat-val.green { color:var(--success); }
+.stat-val.orange { color:var(--accent); }
+.stat-lbl { font-size:0.68rem; color:var(--muted); margin-top:2px; font-weight:500; }
+
+.orders-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.filter-chips { display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; margin-bottom:12px; }
+.chip { padding:5px 12px; border-radius:20px; border:1.5px solid var(--border); background:var(--white); font-size:0.75rem; font-weight:600; color:var(--muted); cursor:pointer; white-space:nowrap; transition:all 0.2s; }
+.chip.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+
+.order-item { background:var(--white); border-radius:12px; padding:13px; margin-bottom:8px; display:flex; gap:10px; align-items:center; box-shadow:var(--shadow); border-left:3px solid transparent; }
+.order-item.pending { border-left-color:var(--warning); }
+.order-item.completed { border-left-color:var(--success); }
+.order-item.failed { border-left-color:var(--danger); }
+.order-net { width:38px; height:38px; border-radius:9px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:800; }
+.order-net.mtn { background:var(--mtn-bg); color:var(--mtn-dark); }
+.order-net.voda { background:var(--voda-bg); color:var(--voda); }
+.order-net.airtel { background:var(--airtel-bg); color:var(--airtel); }
+.order-detail { flex:1; min-width:0; }
+.order-phone { font-size:0.85rem; font-weight:700; }
+.order-bundle { font-size:0.73rem; color:var(--muted); margin-top:1px; }
+.order-time { font-size:0.68rem; color:var(--muted); margin-top:1px; }
+.order-right { text-align:right; flex-shrink:0; }
+.order-price { font-size:0.9rem; font-weight:800; }
+.order-badge { font-size:0.65rem; font-weight:700; padding:2px 8px; border-radius:20px; margin-top:4px; display:inline-block; }
+.badge-pending { background:var(--warning-bg); color:var(--warning); }
+.badge-completed { background:var(--success-bg); color:var(--success); }
+.badge-failed { background:var(--danger-bg); color:var(--danger); }
+.order-actions { display:flex; gap:5px; margin-top:8px; }
+.act-btn { flex:1; padding:5px; border-radius:6px; border:none; font-size:0.7rem; font-weight:700; cursor:pointer; font-family:inherit; }
+.act-done { background:var(--success-bg); color:var(--success); }
+.act-fail { background:var(--danger-bg); color:var(--danger); }
+
+.empty { text-align:center; padding:40px 20px; color:var(--muted); }
+.empty .eicon { font-size:2.5rem; margin-bottom:8px; }
+.empty p { font-size:0.82rem; }
+
+/* TOAST */
+.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--text); color:#fff; padding:11px 20px; border-radius:12px; font-size:0.82rem; font-weight:600; z-index:500; transition:all 0.3s; white-space:nowrap; box-shadow:var(--shadow-md); }
+.toast.show { transform:translateX(-50%) translateY(0); }
+.toast.success { background:var(--success); }
+.toast.error { background:var(--danger); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo" id="top-logo">Link<span>Up</span> Data</div>
+  <div class="topbar-right">
+    <div class="balance-pill" id="balance-display">GH₵ —</div>
+    <button class="dash-btn" onclick="switchTab('dashboard')">📊</button>
+  </div>
+</div>
+
+<div class="page-tabs">
+  <button class="page-tab active" onclick="switchTab('store',this)">🛒 Buy Data</button>
+  <button class="page-tab" onclick="switchTab('dashboard',this)">📋 Orders</button>
+  <button class="page-tab" onclick="switchTab('settings',this)">⚙️ Settings</button>
+</div>
+
+<!-- STORE -->
+<div class="page active" id="page-store">
+  <div class="store-wrap">
+    <div class="hero-card">
+      <h2>Instant Data Bundles 🚀</h2>
+      <p>MTN · Vodafone · AirtelTigo — Delivered in seconds</p>
+      <div class="hero-badge">⚡ Powered by DataHub Ghana</div>
+    </div>
+    <div class="net-selector">
+      <button class="net-btn active-mtn" onclick="selectNet('mtn',this)"><span class="net-icon">🟡</span>MTN</button>
+      <button class="net-btn" onclick="selectNet('voda',this)"><span class="net-icon">🔴</span>Vodafone</button>
+      <button class="net-btn" onclick="selectNet('airtel',this)"><span class="net-icon">🔵</span>AirtelTigo</button>
+    </div>
+    <div class="sec-head">
+      <div class="sec-title" id="bundle-section-title">MTN Data Bundles</div>
+      <div class="sec-sub">Tap to buy instantly</div>
+    </div>
+    <div class="bundle-grid" id="bundle-grid"></div>
+    <div class="how-card">
+      <div class="how-title">How it works</div>
+      <div class="how-steps">
+        <div class="how-step"><div class="step-num">1</div><div class="step-text"><strong>Choose a bundle</strong>Pick the data size and network you want</div></div>
+        <div class="how-step"><div class="step-num">2</div><div class="step-text"><strong>Enter phone number</strong>The number that will receive the data</div></div>
+        <div class="how-step"><div class="step-num">3</div><div class="step-text"><strong>Confirm & done</strong>Data is delivered instantly to the phone</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="page" id="page-dashboard">
+  <div class="dash-wrap">
+    <div class="dash-hero">
+      <div class="dash-hero-label">Account Balance</div>
+      <div class="dash-balance"><small>GH₵ </small><span id="dash-balance">—</span></div>
+      <div class="dash-sub" id="dash-date"></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val blue" id="s-total">0</div><div class="stat-lbl">Total Orders</div></div>
+      <div class="stat-box"><div class="stat-val green" id="s-done">0</div><div class="stat-lbl">Completed</div></div>
+      <div class="stat-box"><div class="stat-val orange" id="s-pending">0</div><div class="stat-lbl">Pending</div></div>
+    </div>
+    <div class="orders-head"><div class="sec-title">Order History</div></div>
+    <div class="filter-chips">
+      <div class="chip active" onclick="filterOrders('all',this)" data-f="all">All</div>
+      <div class="chip" onclick="filterOrders('completed',this)" data-f="completed">Completed</div>
+      <div class="chip" onclick="filterOrders('pending',this)" data-f="pending">Pending</div>
+      <div class="chip" onclick="filterOrders('failed',this)" data-f="failed">Failed</div>
+    </div>
+    <div id="order-list"></div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="page-settings">
+  <div class="store-wrap">
+    <div class="how-card" style="margin-top:0">
+      <div class="how-title">🔑 API Key Setup</div>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;line-height:1.5">Paste your DataHub Ghana secret key below. It starts with <strong>sk_</strong>. Saved only on this device.</p>
+      <div class="form-group">
+        <label class="form-label">DataHub Ghana Secret Key</label>
+        <input class="form-input" id="api-key-input" type="password" placeholder="sk_xxxxxxxxxxxxxxxx">
+      </div>
+      <button class="pay-btn" onclick="saveApiKey()">💾 Save API Key</button>
+    </div>
+    <div class="how-card" style="margin-top:12px">
+      <div class="how-title">🏪 Store Name</div>
+      <div class="form-group" style="margin-top:10px">
+        <label class="form-label">Your Store Name</label>
+        <input class="form-input" id="store-name-input" type="text" placeholder="e.g. Florence Data Shop">
+      </div>
+      <button class="pay-btn" onclick="saveStoreName()">💾 Save Name</button>
+    </div>
+    <div class="how-card" style="margin-top:12px">
+      <div class="how-title">📦 Bundle Prices (GH₵)</div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-bottom:12px;line-height:1.5">Update your selling prices to match what you charge customers.</p>
+      <div id="price-editor"></div>
+      <button class="pay-btn" onclick="savePrices()" style="margin-top:8px">💾 Save Prices</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <h3 id="modal-title">Buy Bundle</h3>
+      <p id="modal-sub">Enter recipient details</p>
+    </div>
+    <div class="modal-body">
+      <div id="order-form">
+        <div class="bundle-preview">
+          <div class="preview-icon" id="prev-icon">📶</div>
+          <div class="preview-info">
+            <div class="preview-bundle" id="prev-bundle">—</div>
+            <div class="preview-meta" id="prev-meta">—</div>
+          </div>
+          <div class="preview-price" id="prev-price">GH₵—</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Recipient Phone Number</label>
+          <input class="form-input" id="inp-phone" type="tel" placeholder="e.g. 0241234567" maxlength="10">
+          <div class="input-hint">The number that will receive the data bundle</div>
+        </div>
+        <button class="pay-btn" id="pay-btn" onclick="placeOrder()">⚡ Buy Now</button>
+        <div class="cancel-link" onclick="closeModal()">Cancel</div>
+      </div>
+      <div class="processing-state" id="processing-state">
+        <div class="spinner"></div>
+        <h4>Processing your order...</h4>
+        <p>Please wait. Do not close this window.</p>
+      </div>
+      <div class="success-state" id="success-state">
+        <div class="success-icon">✅</div>
+        <h4>Bundle Sent Successfully!</h4>
+        <p>Data has been delivered to <strong id="suc-phone">—</strong></p>
+        <div class="order-ref" id="suc-ref">Order #—</div>
+        <button class="done-btn" onclick="closeModal()">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_ENDPOINT = 'https://app.datahubgh.com/api/external/data-purchase';
+const NET_KEYS = { mtn:'YELLO', voda:'TELECEL', airtel:'AT' };
+const NET_NAMES = { mtn:'MTN', voda:'Vodafone', airtel:'AirtelTigo' };
+const NET_ICONS = { mtn:'🟡', voda:'🔴', airtel:'🔵' };
+
+const DEFAULT_BUNDLES = {
+  mtn: [
+    { cap:'1', label:'1GB', validity:'1 Day', price:7.00 },
+    { cap:'2', label:'2GB', validity:'2 Days', price:13.00, hot:true },
+    { cap:'3', label:'3GB', validity:'3 Days', price:18.00 },
+    { cap:'5', label:'5GB', validity:'7 Days', price:28.00, hot:true },
+    { cap:'10', label:'10GB', validity:'30 Days', price:50.00 },
+    { cap:'20', label:'20GB', validity:'30 Days', price:90.00 },
+  ],
+  voda: [
+    { cap:'1', label:'1GB', validity:'1 Day', price:6.50 },
+    { cap:'2', label:'2GB', validity:'2 Days', price:12.00 },
+    { cap:'3', label:'3GB', validity:'3 Days', price:17.00, hot:true },
+    { cap:'5', label:'5GB', validity:'7 Days', price:26.00, hot:true },
+    { cap:'10', label:'10GB', validity:'30 Days', price:48.00 },
+    { cap:'20', label:'20GB', validity:'30 Days', price:88.00 },
+  ],
+  airtel: [
+    { cap:'1', label:'1GB', validity:'2 Days', price:6.00 },
+    { cap:'2', label:'2GB', validity:'3 Days', price:11.00 },
+    { cap:'3', label:'3GB', validity:'5 Days', price:16.00, hot:true },
+    { cap:'5', label:'5GB', validity:'7 Days', price:25.00, hot:true },
+    { cap:'10', label:'10GB', validity:'30 Days', price:45.00 },
+    { cap:'20', label:'20GB', validity:'30 Days', price:85.00 },
+  ]
+};
+
+let BUNDLES = JSON.parse(localStorage.getItem('lu_bundles') || 'null') || DEFAULT_BUNDLES;
+let currentNet = 'mtn';
+let selectedBundle = null;
+let orders = JSON.parse(localStorage.getItem('lu_orders') || '[]');
+
+const getApiKey = () => localStorage.getItem('lu_apikey') || '';
+const getStoreName = () => localStorage.getItem('lu_storename') || 'LinkUp Data';
+
+window.onload = () => {
+  renderBundles();
+  updateDash();
+  loadSettings();
+  if (!getApiKey()) showToast('⚙️ Go to Settings to add your API key', false, 4000);
+};
+
+function loadSettings() {
+  document.getElementById('api-key-input').value = getApiKey();
+  document.getElementById('store-name-input').value = getStoreName();
+  renderPriceEditor();
+}
+
+function updateTopName() {
+  const name = getStoreName();
+  const parts = name.split(' ');
+  document.getElementById('top-logo').innerHTML = parts[0] + '<span>' + (parts.slice(1).join(' ') || '') + '</span>';
+}
+
+// TABS
+function switchTab(page, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if (btn) btn.classList.add('active');
+  else {
+    const map = { store:0, dashboard:1, settings:2 };
+    document.querySelectorAll('.page-tab')[map[page]]?.classList.add('active');
+  }
+  if (page === 'dashboard') updateDash();
+  if (page === 'settings') renderPriceEditor();
+}
+
+// STORE
+function selectNet(net, btn) {
+  currentNet = net;
+  document.querySelectorAll('.net-btn').forEach(b => b.className = 'net-btn');
+  btn.classList.add('active-' + net);
+  document.getElementById('bundle-section-title').textContent = NET_NAMES[net] + ' Data Bundles';
+  renderBundles();
+}
+
+function renderBundles() {
+  const grid = document.getElementById('bundle-grid');
+  const cls = 'net-' + currentNet;
+  grid.innerHTML = BUNDLES[currentNet].map(b => `
+    <div class="bundle-card ${cls} ${b.hot?'hot':''}" onclick="openModal('${b.cap}')">
+      <div class="bundle-size">${b.label}</div>
+      <div class="bundle-validity">⏱ ${b.validity}</div>
+      <div class="bundle-price">GH₵ ${parseFloat(b.price).toFixed(2)} <small>/ bundle</small></div>
+      <button class="buy-now-btn">Buy Now</button>
+    </div>
+  `).join('');
+}
+
+// MODAL
+function openModal(cap) {
+  selectedBundle = BUNDLES[currentNet].find(b => b.cap === cap);
+  if (!selectedBundle) return;
+  document.getElementById('modal-title').textContent = `Buy ${selectedBundle.label} ${NET_NAMES[currentNet]}`;
+  document.getElementById('modal-sub').textContent = `${selectedBundle.validity} · GH₵ ${parseFloat(selectedBundle.price).toFixed(2)}`;
+  const icon = document.getElementById('prev-icon');
+  icon.textContent = NET_ICONS[currentNet];
+  icon.className = 'preview-icon ' + currentNet;
+  document.getElementById('prev-bundle').textContent = `${selectedBundle.label} ${NET_NAMES[currentNet]}`;
+  document.getElementById('prev-meta').textContent = `Valid for ${selectedBundle.validity}`;
+  document.getElementById('prev-price').textContent = `GH₵ ${parseFloat(selectedBundle.price).toFixed(2)}`;
+  document.getElementById('inp-phone').value = '';
+  showOrderForm();
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  selectedBundle = null;
+  showOrderForm();
+}
+
+function showOrderForm() {
+  document.getElementById('order-form').style.display = 'block';
+  document.getElementById('processing-state').classList.remove('show');
+  document.getElementById('success-state').classList.remove('show');
+}
+
+// PLACE ORDER
+async function placeOrder() {
+  const phone = document.getElementById('inp-phone').value.trim();
+  if (!phone || phone.length < 10) { showToast('Enter a valid 10-digit number', true); return; }
+  const apiKey = getApiKey();
+  if (!apiKey) { showToast('⚙️ Add your API key in Settings first', true, 4000); switchTab('settings'); closeModal(); return; }
+
+  document.getElementById('order-form').style.display = 'none';
+  document.getElementById('processing-state').classList.add('show');
+
+  const order = {
+    id: 'LU' + Date.now(), phone,
+    network: currentNet, networkName: NET_NAMES[currentNet],
+    bundle: selectedBundle.label, validity: selectedBundle.validity,
+    price: selectedBundle.price, cap: selectedBundle.cap,
+    status: 'pending', date: new Date().toISOString(), ref: null
+  };
+
+  try {
+    const res = await fetch(API_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-API-Key': apiKey },
+      body: JSON.stringify({ networkKey: NET_KEYS[currentNet], recipient: phone, capacity: selectedBundle.cap })
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      order.status = 'completed';
+      order.ref = data.data?.orderNumber || order.id;
+      if (data.balance?.current !== undefined) updateBalanceDisplay(data.balance.current);
+      document.getElementById('processing-state').classList.remove('show');
+      document.getElementById('success-state').classList.add('show');
+      document.getElementById('suc-phone').textContent = phone;
+      document.getElementById('suc-ref').textContent = 'Order #' + order.ref;
+    } else {
+      order.status = 'failed';
+      document.getElementById('processing-state').classList.remove('show');
+      showOrderForm();
+      showToast('❌ ' + (data.message || 'Order failed. Try again.'), true, 4000);
+    }
+  } catch(e) {
+    order.status = 'pending';
+    document.getElementById('processing-state').classList.remove('show');
+    showOrderForm();
+    showToast('⚠️ Network error — order saved as pending', true, 4000);
+  }
+
+  orders.unshift(order);
+  saveOrders();
+  updateDash();
+}
+
+// DASHBOARD
+function updateDash() {
+  const done = orders.filter(o => o.status === 'completed');
+  const pend = orders.filter(o => o.status === 'pending');
+  document.getElementById('s-total').textContent = orders.length;
+  document.getElementById('s-done').textContent = done.length;
+  document.getElementById('s-pending').textContent = pend.length;
+  document.getElementById('dash-date').textContent = new Date().toLocaleDateString('en-GH', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  filterOrders(document.querySelector('.chip.active')?.dataset?.f || 'all');
+}
+
+function updateBalanceDisplay(amount) {
+  const val = parseFloat(amount).toFixed(2);
+  document.getElementById('dash-balance').textContent = val;
+  document.getElementById('balance-display').textContent = 'GH₵ ' + val;
+}
+
+function filterOrders(filter, btn) {
+  if (btn) { document.querySelectorAll('.chip').forEach(c => c.classList.remove('active')); btn.classList.add('active'); }
+  const list = filter === 'all' ? orders : orders.filter(o => o.status === filter);
+  const el = document.getElementById('order-list');
+  if (!list.length) { el.innerHTML = `<div class="empty"><div class="eicon">📭</div><p>No ${filter==='all'?'':filter} orders yet</p></div>`; return; }
+  el.innerHTML = list.map(o => `
+    <div class="order-item ${o.status}">
+      <div class="order-net ${o.network}">${o.networkName.slice(0,3).toUpperCase()}</div>
+      <div class="order-detail">
+        <div class="order-phone">📱 ${o.phone}</div>
+        <div class="order-bundle">${o.bundle} · ${o.validity}</div>
+        <div class="order-time">${new Date(o.date).toLocaleString('en-GH')}</div>
+        ${o.status==='pending'?`<div class="order-actions"><button class="act-btn act-done" onclick="markOrder('${o.id}','completed')">✓ Done</button><button class="act-btn act-fail" onclick="markOrder('${o.id}','failed')">✗ Failed</button></div>`:''}
+      </div>
+      <div class="order-right">
+        <div class="order-price">GH₵${parseFloat(o.price).toFixed(2)}</div>
+        <span class="order-badge badge-${o.status}">${o.status}</span>
+        ${o.ref?`<div style="font-size:0.65rem;color:var(--muted);margin-top:3px">#${o.ref}</div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function markOrder(id, status) {
+  const o = orders.find(x => x.id === id);
+  if (o) { o.status = status; saveOrders(); updateDash(); }
+  showToast(status==='completed'?'✅ Marked as completed':'❌ Marked as failed', status==='failed');
+}
+
+// SETTINGS
+function saveApiKey() {
+  const key = document.getElementById('api-key-input').value.trim();
+  if (!key.startsWith('sk_')) { showToast('Key must start with sk_', true); return; }
+  localStorage.setItem('lu_apikey', key);
+  showToast('✅ API key saved!');
+}
+
+function saveStoreName() {
+  const name = document.getElementById('store-name-input').value.trim();
+  if (!name) return;
+  localStorage.setItem('lu_storename', name);
+  updateTopName();
+  showToast('✅ Store name updated!');
+}
+
+function renderPriceEditor() {
+  const el = document.getElementById('price-editor');
+  let html = '';
+  ['mtn','voda','airtel'].forEach(net => {
+    html += `<div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin:12px 0 8px;text-transform:uppercase">${NET_NAMES[net]}</div>`;
+    BUNDLES[net].forEach((b,i) => {
+      html += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="font-size:0.82rem;flex:1;color:var(--text2)">${b.label} (${b.validity})</span>
+        <input type="number" step="0.5" min="1" value="${parseFloat(b.price).toFixed(2)}"
+          id="price_${net}_${i}" style="width:80px;padding:6px 8px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.82rem;color:var(--text);background:var(--bg);outline:none">
+        <span style="font-size:0.78rem;color:var(--muted)">GH₵</span>
+      </div>`;
+    });
+  });
+  el.innerHTML = html;
+}
+
+function savePrices() {
+  ['mtn','voda','airtel'].forEach(net => {
+    BUNDLES[net].forEach((b,i) => {
+      const inp = document.getElementById(`price_${net}_${i}`);
+      if (inp) b.price = parseFloat(inp.value) || b.price;
+    });
+  });
+  localStorage.setItem('lu_bundles', JSON.stringify(BUNDLES));
+  renderBundles();
+  showToast('✅ Prices updated!');
+}
+
+// UTILS
+function saveOrders() { localStorage.setItem('lu_orders', JSON.stringify(orders)); }
+
+function showToast(msg, error=false, duration=2800) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (error ? ' error' : ' success');
+  setTimeout(() => t.classList.add('show'), 10);
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+document.getElementById('overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('overlay')) closeModal();
+});
+
+updateTopName();
+</script>
+</body>
+</html>
